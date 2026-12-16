@@ -1,0 +1,4 @@
+interface:
+  display_name: "手绘漫画汉化"
+  short_description: "复用手写字形，贴合原稿重绘对白、拟声与动作，修底并导出分层漫画"
+  default_prompt: "用 $manga-lettering 汉化这批漫画，匹配原作笔迹和排版，准确还原声音与动作，检查修图边缘并交付分层文件。"

@@ -1,0 +1,7 @@
+work/
+outputs/
+.venv/
+__pycache__/
+*.psd
+*.pyc
+.env
