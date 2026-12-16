@@ -2,10 +2,10 @@
 
 ## 从工作区运行
 
-以下用 PowerShell 演示。把 `$skill` 设为当前加载的 SKILL.md 所在文件夹，按任务替换文件名。脚本相对路径以当前工作区为准。依赖和 Python 版本在 [manga.py](../scripts/manga.py) 开头。Windows 启动器依赖 uv，首次可能下载运行时和软件包。已准备好兼容 Python 时直接执行脚本即可。
+以下以 PowerShell 和共享安装目录为例。Claude Code 用户将示例路径中的 .agents 换为 .claude。把 `$skill` 设为当前加载的 SKILL.md 所在文件夹，按任务替换文件名。脚本相对路径以当前工作区为准。依赖和 Python 版本在 [manga.py](../scripts/manga.py) 开头。Windows 启动器依赖 uv，首次可能下载运行时和软件包。已准备好兼容 Python 时直接执行脚本即可。
 
 ```powershell
-$skill = Join-Path $HOME '.codex/skills/manga-lettering'
+$skill = Join-Path $HOME '.agents/skills/manga-lettering'
 $tool = Join-Path $skill 'scripts/manga.ps1'
 pwsh -NoProfile -File $tool demo work/trial
 pwsh -NoProfile -File $tool preview work/trial/panel.png work/grid.jpg --crop 300 20 500 370 --grid 40
@@ -64,4 +64,3 @@ def render(source, out):
 `export` 在工作目录生成成品、底图、分层 PSD、检查 JSON、字形快照、预览和差异图。boxes 传多组局部矩形可得到原稿、底图、汉化的三联图。草稿可设 psd=False。差异图黄色表示成品变化，蓝色表示底图或字层触及但成品相同，红色表示越界或触及保护区。导出检查同时覆盖底图和每一层非透明像素，发现越界时停止。对有意出血的字核对页面边缘后才使用 allow_edge=True，此参数不会跳过区域和保护检查。
 
 确认 JSON 中图层及位置合理、psd_layers_match 为真，检查 psd_preview_max_delta。脚本重开 PSD 按层用 Pillow 合成，与导出图逐像素比较。图层是可移动的像素层，改字通过配方重绘。确认实际画面没有多余改动，变化比例本身不衡量质量。
-
