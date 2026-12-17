@@ -159,5 +159,7 @@ def export(folder, stem, *, boxes=None, psd=True, allow_edge=False):
             raise ValueError("source collision")
         for f in files:
             f.replace(folder / f.name)
-    print(stem, json.dumps(report, ensure_ascii=False))
+    print(stem, "size", A.size, "layers", len(items)+1, "outside/protected", 0, 0,
+          "edge events", len(A.clip_events), "PSD delta", report.get("psd_preview_max_delta", "skipped"),
+          folder / f"{stem}_检查.json")
     return report

@@ -188,13 +188,16 @@ def publish(p, *, ordered=False):
     return final
 
 
-def inspect_library(seed=False):
+def inspect_library(seed=False, full=True):
     if seed:
         for p in builtins():
             publish(p)
     groups = profiles()
     print("Library:", home())
     for name, g in groups.items():
+        if not full:
+            print(name, len(g["glyphs"]))
+            continue
         print(
             name,
             len(g["glyphs"]),

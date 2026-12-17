@@ -10,20 +10,18 @@ import runpy
 import sys
 from pathlib import Path
 
-import cv2 as cv
-import numpy as np
-from PIL import Image, ImageOps
 
 sys.dont_write_bytecode = True
-import atelier as A
 import letterbank as bank
-from deliver import preview
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def measure(args):
     """Estimate a starting ink color and weight on an isolated, contrasting glyph."""
+    import cv2 as cv
+    import numpy as np
+    from PIL import Image, ImageOps
     with Image.open(args.source) as src:
         im = ImageOps.exif_transpose(src).convert("RGB")
         x, y, u, v = args.crop
@@ -79,6 +77,7 @@ def median_rows(path, chars):
 
 
 def compact(medians):
+    import numpy as np
     result = []
     for raw in medians:
         p = np.array(raw, dtype=float)
@@ -94,6 +93,7 @@ def compact(medians):
 
 
 def preflight(opts):
+    import atelier as A
     A.prepare(getattr(opts, "style", None), opts.extra)
     missing = dict.fromkeys(
         ch for ch in opts.text if not ch.isspace() and ch not in A.glyphs
@@ -148,6 +148,7 @@ def main():
     p = commands.add_parser(
         "library", help="list local styles, sources, variants and pen settings"
     )
+    p.add_argument("--full", action="store_true", help="include glyphs, pen and sources")
     p.add_argument(
         "--seed",
         action="store_true",
@@ -176,6 +177,8 @@ def main():
     elif args.cmd == "measure":
         measure(args)
     elif args.cmd == "preview":
+        from PIL import Image
+        from deliver import preview
         if args.output.resolve() == args.source.resolve():
             raise ValueError("keep original separate")
         with Image.open(args.source) as src:
@@ -188,15 +191,12 @@ def main():
     elif args.cmd == "glyphs":
         preflight(args)
     elif args.cmd == "library":
-        bank.inspect_library(args.seed)
+        bank.inspect_library(args.seed, args.full)
     elif args.cmd == "archive":
         bank.archive(args)
     elif args.cmd == "run":
         runpy.run_path(str(args.recipe.resolve()))["render"](
             args.source.resolve(), args.out.resolve()
         )
-
-
 if __name__ == "__main__":
     main()
-

@@ -54,4 +54,4 @@ uv run --no-project --python 3.12 --script "$HOME/.agents/skills/manga-lettering
 
 ## 深入使用
 
-阅读[制作流程](references/workflow.md)、[示例配方](references/demo.py)和[字形归档指南](references/library.md)。配方是可执行的 Python 代码，只运行自己编写或已审阅的文件。请在仓库外处理个人原稿和字库。
+从[技能入口](SKILL.md)按任务选择[页面制作](references/workflow.md)、[修底](references/repair.md)、[声效](references/effects.md)或[验收](references/qa.md)。[字库查询](references/library.md)默认返回摘要，追加 `--full` 查看完整信息。经用户允许后按[归档指南](references/archive.md)保存字形。配方是可执行的 Python 代码，只运行自己编写或已审阅的文件。请在仓库外处理个人原稿和字库。
